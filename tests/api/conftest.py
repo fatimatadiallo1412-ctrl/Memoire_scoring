@@ -125,6 +125,17 @@ def nouveau_client(api, entetes, base):
     return fabriquer
 
 
+def instruction(**modifs):
+    """Formulaire d'instruction complet et sans alerte (pour un revenu suffisant)."""
+    corps = dict(infos_verifiees=True, bic_consulte=True, bic_accord_client=True, bic_date="2026-01-15",
+                 bic_prets_en_cours=0, bic_impaye=False, mensualites_externes=0, visite_effectuee=True,
+                 revenu_justifie=True, appreciation="favorable",
+                 avis="Activité stable, revenus vérifiés sur place.",
+                 justification_alertes="Écart examiné avec le client.")
+    corps.update(modifs)
+    return corps
+
+
 @pytest.fixture
 def dossier_soumis(api, entetes, base, nouveau_client):
     """Crée un dossier et le mène jusqu'à la soumission au directeur. Renvoie (dossier, score)."""
@@ -137,7 +148,7 @@ def dossier_soumis(api, entetes, base, nouveau_client):
         assert r.status_code == 201, r.text
         dossier = r.json()
         for etape, corps in [("completer", None), ("scorer", None),
-                             ("instruire", {"avis": "Activité stable, revenus vérifiés sur place."}),
+                             ("instruire", instruction()),
                              ("soumettre", None)]:
             r = api.post(f"/demandes/{dossier['id']}/{etape}", headers=a, json=corps)
             assert r.status_code == 200, (etape, r.text)

@@ -15,6 +15,7 @@ from app.pagination import paginer
 from app.portefeuille import client_accessible, filtrer_demandes
 from app.parametres import lire_parametres
 from app.historique import niveau_antecedent, resume_historique
+from app.instruction import alertes_instruction, contexte_instruction, prets_non_soldes
 
 
 router = APIRouter(prefix="/demandes", tags=["demandes"])
@@ -218,17 +219,44 @@ def exiger_score_valide(session: Session, demande: DemandeCredit) -> Score:
     return score
 
 
+def exiger_aucun_pret_non_solde(session: Session, demande: DemandeCredit) -> None:
+    numeros = prets_non_soldes(session, demande)
+    if numeros:
+        raise HTTPException(
+            status.HTTP_409_CONFLICT,
+            "Ce client a un prêt non soldé (dossier " + ", ".join(numeros) + ") : "
+            "il doit être soldé avant tout nouveau prêt")
+
+
+@router.get("/{demande_id}/instruction-contexte")
+def contexte_de_l_instruction(demande_id: int, session: Session = Depends(get_session),
+                              utilisateur: Utilisateur = Depends(exiger_roles(*LECTURE))):
+    """Revenu, mensualité demandée, historique interne et prêts non soldés."""
+    return contexte_instruction(session, charger_demande(session, demande_id, utilisateur))
+
+
 @router.post("/{demande_id}/instruire", response_model=DemandeOut)
 def instruire_demande(demande_id: int, donnees: InstructionIn,
                       session: Session = Depends(get_session),
                       utilisateur: Utilisateur = Depends(exiger_roles(*SAISIE))):
     demande = charger_demande(session, demande_id, utilisateur)
     exiger_score_valide(session, demande)
+    exiger_aucun_pret_non_solde(session, demande)
+
+    contexte = contexte_instruction(session, demande)
+    saisie = donnees.model_dump(mode="json", exclude={"avis"})
+    endettement, alertes = alertes_instruction(saisie, contexte)
+    if alertes and not donnees.justification_alertes:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT,
+                            "Une justification écrite est obligatoire quand le dossier présente une alerte")
+
     changer_statut(demande, StatutDossier.INSTRUIT)
+    demande.instruction = {**saisie, **contexte, "endettement_total": endettement, "alertes": alertes}
     demande.avis_instruction = donnees.avis
     demande.avis_instruction_le = datetime.now(timezone.utc)
     session.add(Journal(utilisateur_id=utilisateur.id, action="dossier_instruit",
-                        entite="demande_credit", entite_id=demande_id))
+                        entite="demande_credit", entite_id=demande_id,
+                        details={"appreciation": donnees.appreciation, "alertes": alertes}))
     session.commit()
     session.refresh(demande)
     return demande
@@ -239,6 +267,7 @@ def soumettre_demande(demande_id: int, session: Session = Depends(get_session),
                       utilisateur: Utilisateur = Depends(exiger_roles(*SAISIE))):
     demande = charger_demande(session, demande_id, utilisateur)
     exiger_score_valide(session, demande)
+    exiger_aucun_pret_non_solde(session, demande)
     changer_statut(demande, StatutDossier.SOUMIS)
     session.add(Journal(utilisateur_id=utilisateur.id, action="dossier_soumis",
                         entite="demande_credit", entite_id=demande_id))

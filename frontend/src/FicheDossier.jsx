@@ -6,6 +6,7 @@ import { useAuth } from "./useAuth.js";
 import { dateFr, fcfa } from "./formats.js";
 import { LIBELLE_DECISION, LIBELLE_STATUT, GARANTIES } from "./listes.js";
 import Cadre from "./Cadre.jsx";
+import { FormulaireInstruction, SyntheseInstruction } from "./Instruction.jsx";
 import RetourClient from "./RetourClient.jsx";
 import { apercuDepuisScore } from "./retour.js";
 import { EncadreDecaissement, PanneauDecaissement } from "./Decaissement.jsx";
@@ -233,7 +234,6 @@ export default function FicheDossier() {
   const [erreur, setErreur] = useState("");
   const [message, setMessage] = useState("");
   const [occupe, setOccupe] = useState(false);
-  const [avis, setAvis] = useState("");
   const [dec, setDec] = useState({ decision: "accorder", montant: "", duree: "", commentaire: "", motifClient: "" });
   const [simulation, setSimulation] = useState(null);
 
@@ -337,12 +337,6 @@ export default function FicheDossier() {
           <Info libelle="Garantie proposée">{(GARANTIES.find(([c]) => c === d.garantie) || [null, "—"])[1]}</Info>
           <Info libelle="Date de la demande">{dateFr(d.date_demande)}</Info>
         </Infos>
-        {d.avis_instruction && (
-          <div className="mt-4">
-            <h3 className="text-sm font-semibold text-slate-700">Avis d'instruction</h3>
-            <p className="mt-1 text-sm">{d.avis_instruction}</p>
-          </div>
-        )}
       </Panneau>
 
       {score && (
@@ -378,6 +372,12 @@ export default function FicheDossier() {
         </Panneau>
       )}
 
+      {d.avis_instruction && d.statut !== "score" && d.statut !== "complet" && (
+        <Panneau titre="Instruction du dossier">
+          <SyntheseInstruction demande={d} />
+        </Panneau>
+      )}
+
       {!retour && score && apercuDepuisScore(score) && !["accorde", "accorde_modifie", "refuse", "ajourne"].includes(d.statut) && (
         <Panneau titre="Pistes pour le client">
           <RetourClient retour={apercuDepuisScore(score)} personnel />
@@ -403,14 +403,8 @@ export default function FicheDossier() {
             </Bouton>
           )}
           {d.statut === "score" && (
-            <form className="mt-4 grid gap-3"
-              onSubmit={(e) => { e.preventDefault(); agir("/instruire", { avis: avis.trim() }, "Avis enregistré."); }}>
-              <Champ label="Avis d'instruction (10 caractères minimum)">
-                <textarea className={classeSaisie} rows={4} value={avis} required minLength={10} maxLength={2000}
-                  onChange={(e) => setAvis(e.target.value)} />
-              </Champ>
-              <div><Bouton type="submit" disabled={occupe}>Enregistrer l'avis</Bouton></div>
-            </form>
+            <FormulaireInstruction key={d.id} demande={d} client={client} occupe={occupe}
+              onEnvoyer={(saisie) => agir("/instruire", saisie, "Instruction enregistrée.")} />
           )}
           {d.statut === "instruit" && (
             <Bouton disabled={occupe} onClick={() => agir("/soumettre", undefined, "Dossier soumis à la décision.")}>

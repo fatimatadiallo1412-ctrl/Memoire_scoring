@@ -7,7 +7,7 @@ from app.db import get_session
 from app.deps import exiger_roles
 from app.models import Credit, Decision, Echeance, Journal, ProduitCredit, Utilisateur
 from app.models.enums import Role, StatutDossier
-from app.routers.demandes import LECTURE, charger_demande
+from app.routers.demandes import LECTURE, charger_demande, exiger_aucun_pret_non_solde
 from app.portefeuille import credit_accessible
 from app.schemas import CreditOut, DecaissementIn, EcheanceOut
 from app.workflow import changer_statut
@@ -29,6 +29,7 @@ def decaisser(demande_id: int, donnees: DecaissementIn | None = None,
     if demande.statut not in (StatutDossier.ACCORDE, StatutDossier.ACCORDE_MODIFIE):
         raise HTTPException(status.HTTP_409_CONFLICT,
                             "Seul un dossier accordé peut être décaissé")
+    exiger_aucun_pret_non_solde(session, demande)
 
     # Les conditions du crédit sont celles de la dernière décision du directeur
     decision = session.scalars(

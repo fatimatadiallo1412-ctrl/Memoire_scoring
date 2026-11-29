@@ -2,7 +2,7 @@ from pydantic import BaseModel, ConfigDict
 from app.models.enums import Role
 from datetime import date, datetime
 from typing import Literal
-from pydantic import Field, field_validator
+from pydantic import Field, field_validator, model_validator
 from app.models.enums import StatutDossier
 from app.referentiels import PROFESSION
 from app.models.enums import TypeDecision
@@ -97,6 +97,8 @@ class DemandeOut(BaseModel):
     statut: StatutDossier
     date_demande: date
     avis_instruction: str | None
+    avis_instruction_le: datetime | None = None
+    instruction: dict | None = None
     cree_le: datetime
     maj_le: datetime
 
@@ -116,7 +118,51 @@ class ScoreOut(BaseModel):
     valide: bool = True
 
 class InstructionIn(BaseModel):
+    """Formulaire d'instruction rempli par l'agent de crédit, suivi de son avis."""
+    infos_verifiees: bool
+    # Bureau d'Information sur le Crédit (BIC)
+    bic_consulte: bool
+    bic_accord_client: bool = False
+    bic_date: date | None = None
+    bic_prets_en_cours: int | None = Field(default=None, ge=0, le=100)
+    bic_impaye: bool | None = None
+    bic_motif_non_consultation: str | None = Field(default=None, max_length=500)
+    # Dettes hors de l'institution (FCFA)
+    mensualites_externes: int = Field(ge=0)
+    autres_dettes: int = Field(default=0, ge=0)
+    # Terrain et garantie
+    visite_effectuee: bool
+    activite_constatee: str | None = Field(default=None, max_length=500)
+    revenu_justifie: bool
+    garantie_montant: int | None = Field(default=None, ge=0)
+    # Avis
+    appreciation: Literal["favorable", "reserve", "defavorable"]
     avis: str = Field(min_length=10, max_length=2000)
+    justification_alertes: str | None = Field(default=None, max_length=1000)
+
+    @field_validator("bic_motif_non_consultation", "activite_constatee", "justification_alertes", "avis")
+    @classmethod
+    def sans_espaces_autour(cls, valeur: str | None) -> str | None:
+        return (valeur or "").strip() or None
+
+    @model_validator(mode="after")
+    def coherence(self):
+        if not self.infos_verifiees:
+            raise ValueError("Les informations du client doivent être vérifiées")
+        if self.avis is None or len(self.avis) < 10:
+            raise ValueError("L'avis doit contenir au moins 10 caractères")
+        if self.bic_consulte:
+            if not self.bic_accord_client:
+                raise ValueError("La consultation du BIC exige l'accord du client")
+            if self.bic_date is None or self.bic_prets_en_cours is None or self.bic_impaye is None:
+                raise ValueError("Date, prêts en cours et impayés du BIC sont obligatoires")
+            if self.bic_date > date.today():
+                raise ValueError("La date de consultation du BIC ne peut pas être future")
+        else:
+            if not self.bic_motif_non_consultation:
+                raise ValueError("Indiquez pourquoi le BIC n'a pas été consulté")
+            self.bic_date = self.bic_prets_en_cours = self.bic_impaye = None
+        return self
 
 
 class DecisionIn(BaseModel):

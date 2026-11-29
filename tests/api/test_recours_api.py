@@ -1,5 +1,6 @@
 """Retour au client après une décision : motif communiqué au client et recommandations."""
 import secrets
+from tests.api.conftest import instruction
 
 
 
@@ -58,7 +59,7 @@ def test_le_client_voit_ses_demandes_sans_chiffre_de_risque(api, entetes, base, 
                                                "montant_demande": 1_000_000, "duree_mois": 6})
     dossier = r.json()
     for etape, corps in [("completer", None), ("scorer", None),
-                         ("instruire", {"avis": "Activité stable, revenus vérifiés sur place."}), ("soumettre", None)]:
+                         ("instruire", instruction()), ("soumettre", None)]:
         assert api.post(f"/demandes/{dossier['id']}/{etape}", headers=a, json=corps).status_code == 200
     e = _espace_client(api, entetes, client)
 

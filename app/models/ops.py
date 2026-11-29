@@ -1,5 +1,6 @@
 from datetime import date, datetime
 
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy import (BigInteger, Boolean, CheckConstraint, Date, DateTime,
                         Enum as SAEnum, ForeignKey, Index, Integer, Numeric,
                         String, Text,UniqueConstraint, func)
@@ -153,6 +154,8 @@ class DemandeCredit(Base):
     date_demande: Mapped[date] = mapped_column(Date)
     avis_instruction: Mapped[str | None] = mapped_column(Text)
     avis_instruction_le: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # Formulaire d'instruction et éléments calculés à son enregistrement (app/instruction.py)
+    instruction: Mapped[dict | None] = mapped_column(JSONB)
     # Dernière modification des données utiles au scoring : si elle est postérieure
     # au score, le score est invalidé (règle de gestion du cahier des charges).
     donnees_modifiees_le: Mapped[datetime] = mapped_column(
