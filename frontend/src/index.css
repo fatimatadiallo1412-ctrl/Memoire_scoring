@@ -75,6 +75,15 @@
     to { transform: translateX(0); }
   }
 
+  /* Bulle de l'assistant : petit saut répété, pour la faire remarquer */
+  --animate-sautiller: sautiller 3s ease-in-out infinite;
+  @keyframes sautiller {
+    0%, 60%, 100% { transform: translateY(0) rotate(0); }
+    68% { transform: translateY(-14px) rotate(-8deg); }
+    76% { transform: translateY(0) rotate(6deg); }
+    84% { transform: translateY(-6px) rotate(-3deg); }
+    92% { transform: translateY(0) rotate(0); }
+  }
   --animate-flotter: flotter 6s ease-in-out infinite;
   @keyframes flotter {
     0%, 100% { transform: translateY(0); }

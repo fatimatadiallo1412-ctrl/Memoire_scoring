@@ -2,6 +2,7 @@ import {
   ArrowRight, BadgeCheck, Briefcase, CalendarCheck, Eye, FileText, Gauge, Hammer, Lightbulb, Scale, Store, Wheat,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import AssistantPublic from "./AssistantPublic.jsx";
 import TableauBordDemo from "./TableauBordDemo.jsx";
 import { SceneDecision, ScenePirogue, SceneSuivi } from "./IllustrationsHero.jsx";
 import { MARQUE } from "./marque.js";
@@ -212,6 +213,7 @@ export default function Accueil() {
           </div>
         </Revele>
       </section>
+      <AssistantPublic />
     </Vitrine>
   );
 }

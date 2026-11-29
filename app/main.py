@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.routers import assistant, auth, clients, credits, decisions, demandes, moi, parametres, rapports, referentiels, professions
-from app.routers import comptes, contact, modele, reinitialisations, tableau_bord  # noqa: E402
+from app.routers import assistant_public, comptes, contact, modele, reinitialisations, tableau_bord  # noqa: E402
 
 app = FastAPI(
     title="Plateforme de scoring de crédit - microfinance",
@@ -33,6 +33,7 @@ app.include_router(credits.router)
 app.include_router(moi.router)
 app.include_router(rapports.router)
 app.include_router(assistant.router)
+app.include_router(assistant_public.router)
 app.include_router(referentiels.router)
 app.include_router(professions.router)
 app.include_router(contact.router)

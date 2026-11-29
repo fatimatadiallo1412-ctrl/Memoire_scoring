@@ -1,13 +1,10 @@
-import { useState } from "react";
 import { BadgeCheck, Banknote, History, MapPin, Scissors, Sparkles, Wallet } from "lucide-react";
+import { Avatar } from "./ui.jsx";
 
 // Carte de démonstration du hero : cliente fictive, données d'exemple.
 const PD = 8.2; // probabilité de défaut (%)
 const RAYON = 54;
 const CIRCONFERENCE = 2 * Math.PI * RAYON;
-
-// Photo de démonstration : déposer le fichier dans frontend/public/images/.
-export const PHOTO_CLIENTE = "/images/cliente-demo.jpg";
 
 const FACTEURS = [
   { icone: History, libelle: "Historique de crédit", valeur: 88, ton: "bg-baobab" },
@@ -15,42 +12,12 @@ const FACTEURS = [
   { icone: Banknote, libelle: "Comportement de remboursement", valeur: 93, ton: "bg-baobab" },
 ];
 
-// Repli si la photo n'est pas encore disponible : portrait illustré en aplats.
-function PortraitIllustre() {
-  return (
-    <svg viewBox="0 0 64 64" className="h-full w-full" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-      <rect width="64" height="64" fill="#fdf5d9" />
-      <path d="M12 64 C12 50 21 44 32 44 C43 44 52 50 52 64 Z" fill="#0f8a63" />
-      <rect x="28" y="36" width="8" height="10" rx="3" fill="#7a4a2e" />
-      <ellipse cx="32" cy="30" rx="10.5" ry="12" fill="#8a5a3c" />
-      <path d="M20 28 C18 12 46 10 44 28 C40 21 24 21 20 28 Z" fill="#e8603c" />
-      <ellipse cx="42" cy="15" rx="6" ry="4.5" fill="#f2875f" />
-      <circle cx="28" cy="30" r="1.2" fill="#3b2416" />
-      <circle cx="36" cy="30" r="1.2" fill="#3b2416" />
-      <path d="M28.5 36 Q32 38.5 35.5 36" fill="none" stroke="#3b2416" strokeWidth="1.4" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function Photo() {
-  const [echec, setEchec] = useState(false);
-  return (
-    <span className="relative block h-16 w-16 shrink-0 overflow-clip rounded-2xl ring-4 ring-soleil-50">
-      {echec ? (
-        <PortraitIllustre />
-      ) : (
-        <img src={PHOTO_CLIENTE} alt="" className="h-full w-full scale-125 object-cover object-[50%_35%]" onError={() => setEchec(true)} />
-      )}
-    </span>
-  );
-}
-
 export default function CarteScoring() {
   const arc = CIRCONFERENCE * (1 - PD / 100); // le vert couvre la part « sans défaut »
   return (
     <div className="rounded-2xl border border-bord bg-white p-5">
       <div className="flex items-center gap-4">
-        <Photo />
+        <Avatar nom="Awa Ndiaye" taille="h-16 w-16 text-xl" />
         <div className="min-w-0 flex-1">
           <p className="font-display text-lg font-bold leading-tight text-encre">Awa Ndiaye</p>
           <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-texte-doux">

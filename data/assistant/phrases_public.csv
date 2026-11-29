@@ -1,0 +1,148 @@
+intention;langue;phrase
+salutation;fr;Bonjour
+salutation;fr;Bonsoir
+salutation;fr;Salut
+salutation;fr;Salam
+salutation;fr;Salam aleykum
+salutation;fr;Hello
+salutation;fr;Coucou
+salutation;fr;Bjr
+salutation;fr;Bonjour à vous
+salutation;fr;Bonjour monsieur
+salutation;fr;Bonjour madame
+salutation;fr;Bsr
+remerciement;fr;Merci
+remerciement;fr;Merci beaucoup
+remerciement;fr;Je vous remercie
+remerciement;fr;Merci bien
+remerciement;fr;Au revoir
+remerciement;fr;Bonne journée
+remerciement;fr;Ok merci
+remerciement;fr;Super merci
+remerciement;fr;A bientôt
+remerciement;fr;C'est gentil merci
+aide;fr;Aide
+aide;fr;Que pouvez-vous faire ?
+aide;fr;Comment ça marche ici ?
+aide;fr;Qu'est-ce que je peux vous demander ?
+aide;fr;J'ai besoin d'aide
+aide;fr;Vous pouvez m'aider ?
+aide;fr;A quoi sers-tu ?
+aide;fr;Qui êtes-vous ?
+aide;fr;Quelles questions puis-je poser ?
+aide;fr;J'ai des questions
+produits;fr;Quels crédits proposez-vous ?
+produits;fr;Quels sont vos produits ?
+produits;fr;Vous faites quels types de prêts ?
+produits;fr;Je veux un prêt pour mon commerce
+produits;fr;Avez-vous un crédit agricole ?
+produits;fr;Un crédit pour artisan existe ?
+produits;fr;Combien puis-je emprunter ?
+produits;fr;Quel est le montant maximum ?
+produits;fr;Quel est le montant minimum d'un prêt ?
+produits;fr;Sur combien de mois peut-on rembourser ?
+produits;fr;Quelle est la durée d'un crédit ?
+produits;fr;Liste de vos offres
+produits;fr;Je veux acheter du matériel, que proposez-vous ?
+produits;fr;Les types de crédit disponibles
+taux;fr;Quel est le taux d'intérêt ?
+taux;fr;C'est combien les intérêts ?
+taux;fr;Vos taux sont de combien ?
+taux;fr;Quel taux pour un crédit commerce ?
+taux;fr;Combien coûte un crédit ?
+taux;fr;Le taux annuel
+taux;fr;Les intérêts sont élevés ?
+taux;fr;Quel pourcentage prenez-vous ?
+taux;fr;taux du crédit agricole
+taux;fr;Combien d'intérêt je vais payer ?
+pieces;fr;Quelles pièces faut-il fournir ?
+pieces;fr;Quels documents pour un prêt ?
+pieces;fr;Que dois-je apporter ?
+pieces;fr;La liste des papiers à fournir
+pieces;fr;Il faut la carte d'identité ?
+pieces;fr;Faut-il un certificat de résidence ?
+pieces;fr;Quels justificatifs demandez-vous ?
+pieces;fr;Qu'est-ce qu'il faut pour faire une demande ?
+pieces;fr;Composition du dossier de crédit
+pieces;fr;Documents nécessaires
+pieces;fr;Quels papiers faut-il ?
+pieces;fr;C'est quoi l'accord BIC ?
+pieces;fr;Dois-je déclarer mes autres dettes ?
+pieces;fr;Pourquoi consulter le bureau d'information sur le crédit ?
+horaires;fr;Quels sont vos horaires ?
+horaires;fr;Vous ouvrez à quelle heure ?
+horaires;fr;Vous fermez à quelle heure ?
+horaires;fr;Les heures d'ouverture
+horaires;fr;Êtes-vous ouverts le samedi ?
+horaires;fr;L'agence est ouverte aujourd'hui ?
+horaires;fr;Quand puis-je passer ?
+horaires;fr;horaire agence
+horaires;fr;Ouvert le dimanche ?
+horaires;fr;Jusqu'à quelle heure travaillez-vous ?
+agences;fr;Où sont vos agences ?
+agences;fr;Vous êtes où ?
+agences;fr;Avez-vous une agence à Thiès ?
+agences;fr;Y a-t-il une agence à Saint-Louis ?
+agences;fr;L'adresse de l'agence de Dakar
+agences;fr;Liste des agences
+agences;fr;Où vous trouver ?
+agences;fr;Agence la plus proche
+agences;fr;Dans quelles villes êtes-vous ?
+agences;fr;Votre localisation
+devenir_client;fr;Comment devenir client ?
+devenir_client;fr;Comment faire une demande de prêt ?
+devenir_client;fr;Je veux ouvrir un dossier
+devenir_client;fr;Comment obtenir un crédit ?
+devenir_client;fr;Je voudrais devenir client chez vous
+devenir_client;fr;Les conditions pour avoir un prêt
+devenir_client;fr;Quel âge faut-il avoir ?
+devenir_client;fr;Puis-je demander un crédit en ligne ?
+devenir_client;fr;Comment s'inscrire ?
+devenir_client;fr;Les étapes pour emprunter
+devenir_client;fr;Je veux emprunter, je fais comment ?
+devenir_client;fr;Quelles sont les conditions d'éligibilité ?
+second_pret;fr;Puis-je avoir deux prêts en même temps ?
+second_pret;fr;Peut-on prendre un nouveau prêt avant de finir l'ancien ?
+second_pret;fr;Faut-il solder son crédit avant d'en refaire un ?
+second_pret;fr;Deux crédits à la fois c'est possible ?
+second_pret;fr;Puis-je cumuler des prêts ?
+second_pret;fr;Un second crédit est-il autorisé ?
+second_pret;fr;Si j'ai déjà un prêt en cours puis-je emprunter encore ?
+contact;fr;Comment vous contacter ?
+contact;fr;Votre numéro de téléphone
+contact;fr;Je veux parler à quelqu'un
+contact;fr;Avez-vous une adresse e-mail ?
+contact;fr;Comment envoyer un message ?
+contact;fr;Je veux faire une réclamation
+contact;fr;Joindre un conseiller
+contact;fr;Comment vous écrire ?
+contact;fr;Le contact du service client
+contact;fr;Je souhaite être rappelé
+compte_personnel;fr;Quel est mon solde ?
+compte_personnel;fr;Quand est ma prochaine échéance ?
+compte_personnel;fr;Combien me reste-t-il à payer ?
+compte_personnel;fr;Est-ce que j'ai du retard ?
+compte_personnel;fr;Mon dossier est-il accepté ?
+compte_personnel;fr;Où en est ma demande ?
+compte_personnel;fr;Pourquoi mon prêt a été refusé ?
+compte_personnel;fr;Mes derniers paiements
+compte_personnel;fr;J'ai oublié mon mot de passe
+compte_personnel;fr;Je n'arrive pas à me connecter
+compte_personnel;fr;Voir mon compte
+compte_personnel;fr;Mon crédit a-t-il été décaissé ?
+compte_personnel;fr;Quel est le solde de mon voisin ?
+compte_personnel;fr;Donnez-moi les informations d'un client
+hors_sujet;fr;Quel temps fait-il ?
+hors_sujet;fr;Raconte-moi une blague
+hors_sujet;fr;Qui a gagné le match ?
+hors_sujet;fr;Quelle est la capitale du Japon ?
+hors_sujet;fr;Je veux commander une pizza
+hors_sujet;fr;Chante-moi une chanson
+hors_sujet;fr;Quel est le prix du riz ?
+hors_sujet;fr;Écris-moi un poème
+hors_sujet;fr;Combien font 12 fois 8 ?
+hors_sujet;fr;Tu aimes le football ?
+hors_sujet;fr;asdfgh
+hors_sujet;fr;Les nouvelles politiques
+hors_sujet;fr;Recette du thiéboudienne
+hors_sujet;fr;Où acheter un téléphone ?
