@@ -1,0 +1,26 @@
+---
+title: "Séquence : question d'un visiteur à Yokkuté AI (site public)"
+---
+sequenceDiagram
+  autonumber
+  actor V as Visiteur
+  participant UI as Page d'accueil (React)
+  participant API as API (FastAPI)
+  participant K as Classifieur d'intentions publiques
+  participant PostgreSQL@{ "type" : "database" }
+
+  V->>UI: ouvre la bulle et saisit une question
+  UI->>API: POST /assistant/public (message, sans jeton)
+  API->>API: limite de 40 questions par 10 minutes et par adresse
+  alt limite dépassée
+    API-->>UI: 429, réessayer plus tard
+  else
+    API->>K: texte de la question
+    K-->>API: intention et confiance (seuil 0,30)
+    opt produits, taux ou agences
+      API->>PostgreSQL: produits de crédit ou agences uniquement
+    end
+    API-->>UI: réponse rédigée à l'avance, ou « je n'ai pas compris »
+  end
+  UI-->>V: affiche la réponse
+  Note over V,PostgreSQL: Aucune donnée de client n'est lue et la question n'est pas enregistrée.

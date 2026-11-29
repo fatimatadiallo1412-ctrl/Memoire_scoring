@@ -12,7 +12,7 @@ flowchart TB
     a1["Créer ou retrouver le client<br/>(son portefeuille)"]:::action
     a2["Saisir la demande<br/>(statut brouillon)"]:::action
     a3["Compléter le dossier<br/>(statut complet)"]:::action
-    a4["Rédiger l'avis d'instruction<br/>(statut instruit)"]:::action
+    a4["Remplir le formulaire d'instruction<br/>(BIC, dettes, terrain, alertes justifiées)<br/>et donner l'avis (statut instruit)"]:::action
     a5["Soumettre à la décision<br/>(statut soumis_decision)"]:::action
     a6["Décaisser le crédit<br/>(statut decaisse)"]:::action
     a7["Enregistrer un paiement<br/>(ajout seul)"]:::action
@@ -24,11 +24,13 @@ flowchart TB
     s3["Calendrier d'échéances<br/>(statut en_remboursement)"]:::systeme
     s4["Rappels quotidiens<br/>aux paliers d'échéance"]:::systeme
     q2{"Reste à payer ?"}:::choix
+    q3{"Autre prêt<br/>non soldé ?"}:::choix
+    s7["Instruction bloquée<br/>jusqu'au solde de l'autre prêt"]:::systeme
     s5["Dossier soldé<br/>(statut solde)"]:::systeme
     s6["Retour au client :<br/>motif et conseils"]:::systeme
   end
   subgraph DI["Directeur"]
-    d1["Consulter dossier, score<br/>et explication"]:::action
+    d1["Consulter dossier, score,<br/>explication et instruction"]:::action
     d2["Simuler un autre montant<br/>(facultatif)"]:::action
     q1{"Décision"}:::choix
   end
@@ -37,7 +39,10 @@ flowchart TB
 
   debut --> a1 --> a2 --> a3 --> s1 --> q0
   q0 -- "oui : recalculer" --> a3
-  q0 -- non --> a4 --> a5 --> d1 --> d2 --> q1
+  q0 -- non --> q3
+  q3 -- oui --> s7
+  s7 -- "prêt soldé" --> q3
+  q3 -- non --> a4 --> a5 --> d1 --> d2 --> q1
   q1 -- "accorder ou<br/>accorder modifié" --> s2
   q1 -- refuser --> s6 --> f1
   q1 -- "ajourner" --> a5

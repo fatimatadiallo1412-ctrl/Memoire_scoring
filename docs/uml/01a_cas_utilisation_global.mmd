@@ -17,6 +17,7 @@ flowchart LR
     direction TB
     U1(["Consulter le site et les produits"]):::cas
     U2(["Envoyer un message de contact"]):::cas
+    U16(["Poser une question générale<br/>à Yokkuté AI"]):::cas
     U3(["Demander la réinitialisation du mot de passe"]):::cas
     U14(["Consulter son espace client"]):::cas
     U4(["Gérer les clients de son portefeuille"]):::cas
@@ -34,6 +35,7 @@ flowchart LR
 
   V --> U1
   V --> U2
+  V --> U16
   V --> U3
   C --> U3
   C --> U14

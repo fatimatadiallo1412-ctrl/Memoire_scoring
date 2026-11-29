@@ -1,4 +1,4 @@
-# Diagrammes UML et schémas de la plateforme (mis à jour le 19/11/2026)
+# Diagrammes UML et schémas de la plateforme (mis à jour le 29/11/2026)
 
 Chaque diagramme existe en trois fichiers : la source modifiable (`.mmd`, syntaxe Mermaid), l'image vectorielle (`.svg`) et l'image pour le mémoire (`.png`, haute résolution).
 
@@ -26,9 +26,14 @@ Le rendu n'utilise pas Internet : Mermaid 11.12 est lu dans la copie fournie ave
 | `03d_sequence_assistant` | Séquence : assistant client | Inchangé sur le fond ; mention de l'assistant du personnel. |
 | `03e_sequence_rappels` | Séquence : rappels | Inchangé sur le fond. |
 | `03f_sequence_sante_modele` | Séquence : suivi du modèle | **Nouveau.** PSI corrigé du bruit, dérogations, performance sur les crédits mûrs, rapport mensuel ou à la demande. |
+| `03g_sequence_assistant_public` | Séquence : Yokkuté AI | **Nouveau (29/11).** Assistant du site public, sans connexion ni donnée de client. |
 | `04a_activite_dossier` | Activité : cycle de vie d'un dossier | Recalcul du score si les données changent, ajournement puis nouvelle soumission, retour au client après un refus, note sur le statut contentieux. |
 | `05_schema_etoile` | Entrepôt de données (constellation) | Structure inchangée (vérifiée sur la base le 19/11). Seules les colonnes principales sont affichées ; la liste complète est dans `etl/chargement_dwh.sql`. |
 | `06_architecture` | Architecture générale | Interface React réelle (elle était « prévue »), modèle v4, planificateur (rappels et suivi), santé du modèle, schéma `ml` des scores et rapports. |
+
+## Mise à jour du 29/11/2026
+
+Formulaire d'instruction (BIC, autres dettes, alertes) et blocage d'un nouveau prêt tant qu'un autre n'est pas soldé : `01b`, `02`, `03b`, `03c`, `04a`. Assistant public Yokkuté AI : `01a`, `03g`, `06`.
 
 ## Point à signaler dans le mémoire
 

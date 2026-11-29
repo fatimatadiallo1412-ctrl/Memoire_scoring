@@ -40,7 +40,8 @@ classDiagram
     montant_demande, duree_mois
     objet, garantie
     statut
-    avis_instruction
+    avis_instruction, avis_instruction_le
+    instruction : BIC, dettes, terrain, garantie, alertes
     donnees_modifiees_le
   }
   class Score {
@@ -49,7 +50,7 @@ classDiagram
     recommandation
     montant_suggere
     variables_entree
-    facteurs (motifs, contributions, recours)
+    facteurs : motifs, contributions, recours
   }
   class Decision {
     decision

@@ -8,15 +8,31 @@ sequenceDiagram
   participant API as API (FastAPI)
   participant PostgreSQL@{ "type" : "database" }
 
-  A->>API: POST /demandes/{id}/instruire (avis)
-  API->>PostgreSQL: dernier score et date de modification des données
+  A->>API: GET /demandes/{id}/instruction-contexte
+  API->>PostgreSQL: revenu, produit, historique interne, prêts non soldés
+  API-->>A: mensualité demandée, endettement maximal, historique, prêts non soldés
+  Note over A: Le BIC est consulté hors application, avec l'accord écrit du client
+  A->>API: POST /demandes/{id}/instruire (formulaire, appréciation, avis)
+  API->>API: formulaire complet et cohérent ? (422 sinon)
+  API->>PostgreSQL: dernier score, date de modification des données, prêts non soldés
   alt aucun score ou score périmé
     API-->>A: 409, recalculer le score
-  else score valide
-    API->>PostgreSQL: statut instruit + avis + journal
+  else autre prêt non soldé
+    API-->>A: 409, le prêt doit d'abord être soldé
+  else dossier instruisible
+    API->>API: endettement total et alertes (BIC non consulté, impayé, endettement)
+    alt alerte sans justification écrite
+      API-->>A: 422, justification obligatoire
+    else
+      API->>PostgreSQL: statut instruit + formulaire + avis + journal
+      API-->>A: instruction enregistrée
+    end
   end
   A->>API: POST /demandes/{id}/soumettre
+  API->>PostgreSQL: score valide ? autre prêt non soldé ? (409 sinon)
   API->>PostgreSQL: statut soumis à décision + journal
+  D->>API: GET /demandes/{id}
+  API-->>D: dossier et instruction (lecture seule)
   D->>API: GET /demandes/{id}/score
   API-->>D: recommandation, probabilité, explication, montant suggéré
   opt accord avec un autre montant ou une autre durée

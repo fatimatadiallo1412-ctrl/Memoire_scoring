@@ -16,7 +16,7 @@ flowchart LR
     direction TB
     API["API REST<br/>JWT (8 h), rôles, portefeuilles,<br/>verrouillage après 5 échecs"]:::boite
     SC["Scoring v4 + règles<br/>historique interne, montant suggéré,<br/>Shapley, recommandations au client"]:::boite
-    AS["Assistants client et personnel<br/>(classifieur d'intentions)"]:::boite
+    AS["Assistants client et personnel,<br/>Yokkuté AI (site public, sans connexion)<br/>classifieurs d'intentions"]:::boite
     RP["Rapports Excel / PDF"]:::boite
     SM["Santé du modèle<br/>(PSI, dérogations, calibration)"]:::boite
     PL["Planificateur APScheduler<br/>rappels 7 h · suivi le 1er du mois"]:::boite

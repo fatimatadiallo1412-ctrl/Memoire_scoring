@@ -11,7 +11,7 @@ sequenceDiagram
   API-->>A: montant et durée accordés, mensualité, calendrier prévu
   A->>API: POST /demandes/{id}/decaisser (date, mode, référence)
   API->>PostgreSQL: dossier, dernière décision, produit
-  alt dossier non accordé ou aucune décision d'accord
+  alt dossier non accordé, aucune décision d'accord ou autre prêt non soldé
     API-->>A: 409
   else
     API->>API: mensualité constante et calendrier d'échéances (taux du produit)
