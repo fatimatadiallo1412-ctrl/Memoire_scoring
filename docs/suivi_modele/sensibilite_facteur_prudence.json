@@ -1,0 +1,161 @@
+{
+  "home_credit": {
+    "n_validation": 55647,
+    "groupes": {
+      "incident régularisé (> 90 jours)": {
+        "n": 1287,
+        "defaut_observe": 0.08547008547008547,
+        "defaut_prevu_v4": 0.0800233781337738
+      },
+      "historique sans incident": {
+        "n": 51825,
+        "defaut_observe": 0.08453449107573564,
+        "defaut_prevu_v4": 0.08387963473796844
+      },
+      "aucun historique chez Home Credit": {
+        "n": 2535,
+        "defaut_observe": 0.06035502958579882,
+        "defaut_prevu_v4": 0.08315686136484146
+      }
+    },
+    "rapport_cotes": 1.047534470343198,
+    "rapport_cotes_ic95": [
+      0.8988309500615919,
+      1.2974116310963204
+    ],
+    "facteur_marginal": 0.9598491879715718,
+    "facteur_marginal_ic95": [
+      0.792567565503396,
+      1.0977303804103904
+    ],
+    "reference_sans_incident_seuil_12": {
+      "part_acceptee": 0.819775570272259,
+      "defaut_observe_acceptes": 0.06826290869106658,
+      "defaut_prevu_acceptes": 0.06854881346225739
+    },
+    "facteur_portefeuille": 0.95,
+    "par_facteur": [
+      {
+        "facteur": 0.3,
+        "seuil_applique": 0.036,
+        "acceptes": 109,
+        "part_acceptee": 0.08469308469308469,
+        "defaut_observe_acceptes": 0.0,
+        "ic95": [
+          0.0,
+          0.03404418228738337
+        ],
+        "risque_reel_du_dernier_accepte": 0.03764681815615338
+      },
+      {
+        "facteur": 0.4,
+        "seuil_applique": 0.048,
+        "acceptes": 216,
+        "part_acceptee": 0.16783216783216784,
+        "defaut_observe_acceptes": 0.023148148148148147,
+        "ic95": [
+          0.009926951496738449,
+          0.053034744560786606
+        ],
+        "risque_reel_du_dernier_accepte": 0.050167190376961095
+      },
+      {
+        "facteur": 0.5,
+        "seuil_applique": 0.06,
+        "acceptes": 485,
+        "part_acceptee": 0.37684537684537683,
+        "defaut_observe_acceptes": 0.04329896907216495,
+        "ic95": [
+          0.0284918994985775,
+          0.0652840802871036
+        ],
+        "risque_reel_du_dernier_accepte": 0.06267331963737513
+      },
+      {
+        "facteur": 0.6,
+        "seuil_applique": 0.072,
+        "acceptes": 669,
+        "part_acceptee": 0.5198135198135199,
+        "defaut_observe_acceptes": 0.05530642750373692,
+        "ic95": [
+          0.04038817590511971,
+          0.07530264939462394
+        ],
+        "risque_reel_du_dernier_accepte": 0.0751652302274002
+      },
+      {
+        "facteur": 0.7,
+        "seuil_applique": 0.08399999999999999,
+        "acceptes": 808,
+        "part_acceptee": 0.6278166278166278,
+        "defaut_observe_acceptes": 0.05816831683168317,
+        "ic95": [
+          0.04402296467489563,
+          0.07649512653895693
+        ],
+        "risque_reel_du_dernier_accepte": 0.08764294638184006
+      },
+      {
+        "facteur": 0.8,
+        "seuil_applique": 0.096,
+        "acceptes": 919,
+        "part_acceptee": 0.714063714063714,
+        "defaut_observe_acceptes": 0.05767138193688792,
+        "ic95": [
+          0.04435951466646586,
+          0.07466589554477734
+        ],
+        "risque_reel_du_dernier_accepte": 0.10010649228045417
+      },
+      {
+        "facteur": 0.9,
+        "seuil_applique": 0.108,
+        "acceptes": 1019,
+        "part_acceptee": 0.7917637917637917,
+        "defaut_observe_acceptes": 0.06575073601570167,
+        "ic95": [
+          0.052105228426059295,
+          0.0826581601572756
+        ],
+        "risque_reel_du_dernier_accepte": 0.11255589204811395
+      },
+      {
+        "facteur": 1.0,
+        "seuil_applique": 0.12,
+        "acceptes": 1086,
+        "part_acceptee": 0.8438228438228438,
+        "defaut_observe_acceptes": 0.06998158379373849,
+        "ic95": [
+          0.056275214784234,
+          0.0867195103207721
+        ],
+        "risque_reel_du_dernier_accepte": 0.12499116975495829
+      }
+    ]
+  },
+  "credit_risk": {
+    "n_validation": 6482,
+    "groupes": {
+      "avec antécédent": {
+        "n": 1135,
+        "defaut_observe": 0.37533039647577093,
+        "defaut_prevu": 0.2337910234928131
+      },
+      "sans antécédent": {
+        "n": 5347,
+        "defaut_observe": 0.18552459322984852,
+        "defaut_prevu": 0.2087242603302002
+      }
+    },
+    "rapport_cotes": 3.351567790846257,
+    "rapport_cotes_ic95": [
+      2.8529529478496625,
+      3.960954799062911
+    ],
+    "facteur_marginal": 0.32579873202170406,
+    "facteur_marginal_ic95": [
+      0.27734325632961077,
+      0.3801416310508906
+    ]
+  }
+}
