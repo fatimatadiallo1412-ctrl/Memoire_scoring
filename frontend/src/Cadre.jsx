@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import {
-  Activity, Briefcase, FileText, FolderOpen, House, KeyRound, LayoutDashboard, LogOut, Mail, Menu, MessageCircle, Settings,
+  Activity, Briefcase, FileText, FolderOpen, History, House, KeyRound, LayoutDashboard, LogOut, Mail, Menu, MessageCircle, Settings,
   UserCog, Users, X,
 } from "lucide-react";
 import LogoMarque from "./LogoMarque.jsx";
@@ -13,33 +13,41 @@ import { Bouton } from "./ui.jsx";
 
 const LIENS = {
   agent_credit: [["/clients", "Clients"], ["/dossiers", "Dossiers"]],
-  administrateur: [["/comptes", "Comptes"], ["/reinitialisations", "Réinitialisations"], ["/messages", "Messages"], ["/sante-modele", "Santé du modèle"]],
+  administrateur: [["/activite", "Activité récente"], ["/comptes", "Comptes"], ["/reinitialisations", "Réinitialisations"], ["/messages", "Messages"], ["/sante-modele", "Santé du modèle"]],
   decideur: [["/dossiers", "Dossiers"], ["/clients", "Clients"], ["/metiers", "Métiers"], ["/parametres", "Paramètres"], ["/rapports", "Rapports"], ["/tableau-de-bord", "Tableau de bord"]],
   client: [["/espace", "Mon espace"], ["/espace/assistant", "Assistant"]],
 };
 
-function PastilleRappels() {
-  const [nombre, setNombre] = useState(0);
-  useEffect(() => {
-    let actif = true;
-    function charger() {
-      appeler("/moi/rappels", { params: { non_lus: "true", limite: 200 } })
-        .then((liste) => { if (actif) setNombre(liste.length); })
-        .catch(() => {});
-    }
-    charger();
-    window.addEventListener("rappels-maj", charger);
-    return () => {
-      actif = false;
-      window.removeEventListener("rappels-maj", charger);
-    };
-  }, []);
+function Pastille({ nombre, titre }) {
   return nombre > 0 ? (
-    <span className="ml-1.5 inline-flex min-w-5 animate-apparition items-center justify-center rounded-full bg-terre px-1.5 text-xs font-semibold text-white">
+    <span title={titre} aria-label={titre}
+      className="ml-1.5 inline-flex min-w-5 animate-apparition items-center justify-center rounded-full bg-terre px-1.5 text-xs font-semibold text-white">
       {nombre}
     </span>
   ) : null;
 }
+
+// Charge une valeur depuis l'API, puis la recharge à chaque événement `evenement` (ex. après une action).
+function useCompteur(actif, charger, evenement) {
+  const [valeur, setValeur] = useState(null);
+  useEffect(() => {
+    if (!actif) return undefined;
+    let monte = true;
+    function lire() {
+      charger().then((v) => { if (monte) setValeur(v); }).catch(() => {});
+    }
+    lire();
+    window.addEventListener(evenement, lire);
+    return () => {
+      monte = false;
+      window.removeEventListener(evenement, lire);
+    };
+  }, [actif, charger, evenement]);
+  return valeur;
+}
+
+const lireRappels = () => appeler("/moi/rappels", { params: { non_lus: "true", limite: 200 } }).then((l) => l.length);
+const lireCompteursAdmin = () => appeler("/administration/compteurs");
 
 // Icône de chaque rubrique du menu.
 const ICONES = {
@@ -49,6 +57,7 @@ const ICONES = {
   "/parametres": Settings,
   "/rapports": FileText,
   "/tableau-de-bord": LayoutDashboard,
+  "/activite": History,
   "/comptes": UserCog,
   "/reinitialisations": KeyRound,
   "/messages": Mail,
@@ -70,6 +79,24 @@ export default function Cadre({ titre, actions, children }) {
   const { utilisateur, deconnecter } = useAuth();
   const [ouvert, setOuvert] = useState(false);
   const liens = LIENS[utilisateur.role];
+  const rappels = useCompteur(utilisateur.role === "client", lireRappels, "rappels-maj");
+  const compteurs = useCompteur(utilisateur.role === "administrateur", lireCompteursAdmin, "compteurs-admin-maj");
+
+  // Nombre à afficher à côté d'une rubrique du menu (éléments qui attendent une action).
+  function pastille(chemin) {
+    if (chemin === "/espace" && utilisateur.role === "client") {
+      return <Pastille nombre={rappels} titre={rappels + " rappel(s) non lu(s)"} />;
+    }
+    if (!compteurs) return null;
+    if (chemin === "/messages") {
+      return <Pastille nombre={compteurs.messages_non_traites} titre={compteurs.messages_non_traites + " message(s) à traiter"} />;
+    }
+    if (chemin === "/reinitialisations") {
+      return <Pastille nombre={compteurs.reinitialisations_en_attente}
+        titre={compteurs.reinitialisations_en_attente + " demande(s) en attente"} />;
+    }
+    return null;
+  }
 
   // Le tiroir mobile se ferme avec Échap.
   useEffect(() => {
@@ -89,7 +116,7 @@ export default function Cadre({ titre, actions, children }) {
       <NavLink key={chemin} to={chemin} end={chemin === "/espace"} className={classeLien} onClick={() => setOuvert(false)}>
         <Icone className="h-5 w-5 shrink-0 transition-transform duration-200 motion-safe:group-hover:scale-110" aria-hidden="true" />
         <span className="flex-1">{libelle}</span>
-        {utilisateur.role === "client" && chemin === "/espace" && <PastilleRappels />}
+        {pastille(chemin)}
       </NavLink>
     );
   });

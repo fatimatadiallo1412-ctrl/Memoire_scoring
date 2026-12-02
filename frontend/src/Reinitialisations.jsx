@@ -43,6 +43,7 @@ export default function Reinitialisations() {
       const r = await appeler("/reinitialisations/" + d.id + "/traiter", { methode: "POST" });
       setSecret({ email: r.email, motDePasse: r.mot_de_passe_temporaire });
       await charger();
+      window.dispatchEvent(new Event("compteurs-admin-maj"));
     } catch (e) {
       setErreur(e.message);
     }
@@ -53,6 +54,7 @@ export default function Reinitialisations() {
     try {
       await appeler("/reinitialisations/" + d.id + "/rejeter", { methode: "POST" });
       await charger();
+      window.dispatchEvent(new Event("compteurs-admin-maj"));
     } catch (e) {
       setErreur(e.message);
     }

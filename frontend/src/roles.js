@@ -1,7 +1,7 @@
 export const ACCUEIL = {
   agent_credit: "/clients",
   decideur: "/dossiers",
-  administrateur: "/comptes",
+  administrateur: "/activite",
   client: "/espace",
 };
 

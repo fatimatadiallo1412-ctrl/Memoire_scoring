@@ -37,6 +37,7 @@ export default function Messages() {
     try {
       await appeler("/contact/messages/" + id + "/traite", { methode: "POST" });
       await charger();
+      window.dispatchEvent(new Event("compteurs-admin-maj"));
     } catch (e) {
       setErreur(e.message);
     }

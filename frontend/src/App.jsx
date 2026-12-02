@@ -27,6 +27,7 @@ import Parametres from "./Parametres.jsx";
 import Rapports from "./Rapports.jsx";
 import TableauBord from "./TableauBord.jsx";
 import SanteModele from "./SanteModele.jsx";
+import Activite from "./Activite.jsx";
 
 const PERSONNEL = ["agent_credit", "decideur"];
 const SAISIE = ["agent_credit"];
@@ -87,6 +88,7 @@ export default function App() {
       <Route path="/changer-mot-de-passe" element={<Connectee><ChangerMotDePasse /></Connectee>} />
       <Route path="/mot-de-passe-oublie" element={<Publique><MotDePasseOublie /></Publique>} />
       <Route path="/reinitialisations" element={<Protegee roles={["administrateur"]}><Reinitialisations /></Protegee>} />
+      <Route path="/activite" element={<Protegee roles={["administrateur"]}><Activite /></Protegee>} />
       <Route path="/comptes" element={<Protegee roles={["administrateur"]}><Comptes /></Protegee>} />
       <Route path="/messages" element={<Protegee roles={["administrateur"]}><Messages /></Protegee>} />
       <Route path="/sante-modele" element={<Protegee roles={["administrateur"]}><SanteModele /></Protegee>} />
