@@ -31,9 +31,13 @@ if len(CLE_SECRETE.encode()) < LONGUEUR_MIN_CLE:
 DUREE_JETON_MINUTES = 480
 
 
-def creer_jeton(utilisateur_id: int, role: str) -> str:
-    expiration = datetime.now(timezone.utc) + timedelta(minutes=DUREE_JETON_MINUTES)
+def creer_jeton(utilisateur_id: int, role: str, session_id: int | None = None,
+                expiration: datetime | None = None) -> str:
+    """Le jeton porte l'identifiant de la session de connexion (« sid ») : fermer la session l'invalide."""
+    expiration = expiration or datetime.now(timezone.utc) + timedelta(minutes=DUREE_JETON_MINUTES)
     charge = {"sub": str(utilisateur_id), "role": role, "exp": expiration}
+    if session_id is not None:
+        charge["sid"] = session_id
     return jwt.encode(charge, CLE_SECRETE, algorithm=ALGORITHME)
 
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import {
-  Activity, Briefcase, FileText, FolderOpen, History, House, KeyRound, LayoutDashboard, LogOut, Mail, Menu, MessageCircle, Settings,
+  Activity, Briefcase, FileText, FolderOpen, History, House, KeyRound, LayoutDashboard, LogIn, LogOut, Mail, Menu, MessageCircle, Settings,
   UserCog, Users, X,
 } from "lucide-react";
 import LogoMarque from "./LogoMarque.jsx";
@@ -13,7 +13,7 @@ import { Bouton } from "./ui.jsx";
 
 const LIENS = {
   agent_credit: [["/clients", "Clients"], ["/dossiers", "Dossiers"]],
-  administrateur: [["/activite", "Activité récente"], ["/comptes", "Comptes"], ["/reinitialisations", "Réinitialisations"], ["/messages", "Messages"], ["/sante-modele", "Santé du modèle"]],
+  administrateur: [["/activite", "Activité récente"], ["/connexions", "Connexions"], ["/comptes", "Comptes"], ["/reinitialisations", "Réinitialisations"], ["/messages", "Messages"], ["/sante-modele", "Santé du modèle"]],
   decideur: [["/dossiers", "Dossiers"], ["/clients", "Clients"], ["/metiers", "Métiers"], ["/parametres", "Paramètres"], ["/rapports", "Rapports"], ["/tableau-de-bord", "Tableau de bord"]],
   client: [["/espace", "Mon espace"], ["/espace/assistant", "Assistant"]],
 };
@@ -58,6 +58,7 @@ const ICONES = {
   "/rapports": FileText,
   "/tableau-de-bord": LayoutDashboard,
   "/activite": History,
+  "/connexions": LogIn,
   "/comptes": UserCog,
   "/reinitialisations": KeyRound,
   "/messages": Mail,

@@ -7,10 +7,17 @@ export function AuthProvider({ children }) {
   const [utilisateur, setUtilisateur] = useState(null);
   const [chargement, setChargement] = useState(Boolean(lireJeton()));
 
-  const deconnecter = useCallback(() => {
+  // Session expirée côté serveur : on oublie simplement le jeton.
+  const oublier = useCallback(() => {
     ecrireJeton(null);
     setUtilisateur(null);
   }, []);
+
+  // Déconnexion volontaire : le serveur note l'heure et ferme la session (le jeton est lu avant d'être effacé).
+  const deconnecter = useCallback(() => {
+    if (lireJeton()) appeler("/auth/logout", { methode: "POST" }).catch(() => {});
+    oublier();
+  }, [oublier]);
 
   const rafraichir = useCallback(async () => {
     const moi = await appeler("/auth/me");
@@ -27,9 +34,9 @@ export function AuthProvider({ children }) {
   }, []);
 
   useEffect(() => {
-    window.addEventListener("session-expiree", deconnecter);
-    return () => window.removeEventListener("session-expiree", deconnecter);
-  }, [deconnecter]);
+    window.addEventListener("session-expiree", oublier);
+    return () => window.removeEventListener("session-expiree", oublier);
+  }, [oublier]);
 
   async function connecter(email, motDePasse) {
     const jeton = await appeler("/auth/login", {
